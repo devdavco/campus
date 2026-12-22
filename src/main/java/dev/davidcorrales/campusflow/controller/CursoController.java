@@ -2,9 +2,12 @@ package dev.davidcorrales.campusflow.controller;
 
 import java.util.List;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import dev.davidcorrales.campusflow.dto.CrearCursoRequest;
+import dev.davidcorrales.campusflow.dto.CursoResponse;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import dev.davidcorrales.campusflow.model.Curso;
 import dev.davidcorrales.campusflow.service.CursoService;
@@ -19,8 +22,19 @@ public class CursoController {
         this.cursoService = cursoService;
     }
 
+    @PostMapping
+    public ResponseEntity<CursoResponse> crear(@Valid @RequestBody CrearCursoRequest request) {
+        CursoResponse response = cursoService.crear(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
     @GetMapping
-    public List<Curso> listar() {
+    public List<CursoResponse> listar() {
         return cursoService.listarCursos();
+    }
+
+    @PostMapping("/{cursoId}/estudiantes/{estudianteId}")
+    public CursoResponse inscribirEstudiante(@PathVariable Long cursoId, @PathVariable Long estudianteId) {
+        return cursoService.inscribirEstudiante(cursoId, estudianteId);
     }
 }

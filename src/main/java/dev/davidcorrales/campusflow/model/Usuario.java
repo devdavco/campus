@@ -1,10 +1,9 @@
 package dev.davidcorrales.campusflow.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "usuarios")
@@ -15,7 +14,22 @@ public class Usuario {
     private Long id;
 
     private String nombre;
+    @Column(unique = true)
     private String email;
+
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    private RolUsuario rol;
+
+    @Embedded
+    private PreferenciasUsuario preferencias = new PreferenciasUsuario();
+
+    @OneToMany(mappedBy = "instructor")
+    private List<Curso> cursosDictados = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "estudiantes")
+    private List<Curso> cursosInscritos = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -39,5 +53,29 @@ public class Usuario {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public RolUsuario getRol() {
+        return rol;
+    }
+
+    public void setRol(RolUsuario rol) {
+        this.rol = rol;
+    }
+
+    public PreferenciasUsuario getPreferencias() {
+        return preferencias;
+    }
+
+    public void setPreferencias(PreferenciasUsuario preferencias) {
+        this.preferencias = preferencias;
     }
 }
