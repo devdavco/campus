@@ -7,7 +7,9 @@ import dev.davidcorrales.campusflow.common.exception.EmailDuplicadoException;
 import dev.davidcorrales.campusflow.common.exception.ResourceNotFoundException;
 import dev.davidcorrales.campusflow.dto.ActualizarUsuarioRequest;
 import dev.davidcorrales.campusflow.dto.CrearUsuarioRequest;
+import dev.davidcorrales.campusflow.dto.CursoResponse;
 import dev.davidcorrales.campusflow.dto.UsuarioResponse;
+import dev.davidcorrales.campusflow.mapper.CursoMapper;
 import dev.davidcorrales.campusflow.mapper.UsuarioMapper;
 import dev.davidcorrales.campusflow.model.PreferenciasUsuario;
 import jakarta.transaction.Transactional;
@@ -74,6 +76,14 @@ public class UsuarioService {
 
         Usuario actualizado = usuarioRepository.save(usuario);
         return UsuarioMapper.toResponse(actualizado);
+    }
+
+    public List<CursoResponse> listarCursosDictados(Long id) {
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("No existe un usuario con id " + id));
+        return usuario.getCursosDictados().stream()
+                .map(CursoMapper::toResponse)
+                .collect(Collectors.toList());
     }
 
     public void eliminar(Long id) {

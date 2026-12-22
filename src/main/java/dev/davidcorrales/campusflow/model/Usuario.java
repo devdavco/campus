@@ -78,4 +78,20 @@ public class Usuario {
     public void setPreferencias(PreferenciasUsuario preferencias) {
         this.preferencias = preferencias;
     }
+
+    public List<Curso> getCursosDictados() {
+        return cursosDictados;
+    }
+
+    public void setCursosDictados(List<Curso> cursosDictados) {
+        this.cursosDictados = cursosDictados;
+    }
+
+    public List<Curso> getCursosInscritos() {
+        return cursosInscritos;
+    }
+
+    public void setCursosInscritos(List<Curso> cursosInscritos) {
+        this.cursosInscritos = cursosInscritos;
+    }
 }

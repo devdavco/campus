@@ -4,6 +4,7 @@ import java.util.List;
 
 import dev.davidcorrales.campusflow.dto.ActualizarUsuarioRequest;
 import dev.davidcorrales.campusflow.dto.CrearUsuarioRequest;
+import dev.davidcorrales.campusflow.dto.CursoResponse;
 import dev.davidcorrales.campusflow.dto.UsuarioResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -42,6 +43,11 @@ public class UsuarioController {
     @PutMapping("/{id}")
     public UsuarioResponse actualizar(@PathVariable Long id, @Valid @RequestBody ActualizarUsuarioRequest request) {
         return usuarioService.actualizar(id, request);
+    }
+
+    @GetMapping("/{id}/cursos-dictados")
+    public List<CursoResponse> listarCursosDictados(@PathVariable Long id) {
+        return usuarioService.listarCursosDictados(id);
     }
 
     @DeleteMapping("/{id}")
