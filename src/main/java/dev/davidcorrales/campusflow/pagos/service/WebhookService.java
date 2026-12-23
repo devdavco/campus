@@ -5,6 +5,7 @@ import com.stripe.StripeClient;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.model.Event;
 import com.stripe.model.StripeObject;
+import com.stripe.model.Subscription;
 import com.stripe.model.checkout.Session;
 import dev.davidcorrales.campusflow.pagos.model.EventoStripe;
 import dev.davidcorrales.campusflow.pagos.model.PlanSuscripcion;
@@ -44,6 +45,8 @@ public class WebhookService {
 
         if ("checkout.session.completed".equals(event.getType())) {
             activarDesdeSesion(event);
+        } else if ("customer.subscription.deleted".equals(event.getType())) {
+            cancelarDesdeSuscripcion(event);
         }
     }
 
@@ -81,5 +84,17 @@ public class WebhookService {
                 plan,
                 session.getCustomer(),
                 session.getSubscription());
+    }
+
+    private void cancelarDesdeSuscripcion(Event event) {
+        StripeObject objeto = event.getDataObjectDeserializer().getObject()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No se pudo leer el objeto del evento de Stripe"));
+
+        if (!(objeto instanceof Subscription subscription)) {
+            return;
+        }
+
+        suscripcionService.cancelar(subscription.getId());
     }
 }

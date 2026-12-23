@@ -41,4 +41,14 @@ public class SuscripcionService {
 
         suscripcionRepository.save(suscripcion);
     }
+
+    public void cancelar(String stripeSubscriptionId) {
+        Suscripcion suscripcion = suscripcionRepository
+                .findByStripeSubscriptionId(stripeSubscriptionId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "No existe una suscripción con id de Stripe " + stripeSubscriptionId));
+
+        suscripcion.setEstado(EstadoSuscripcion.CANCELADA);
+        suscripcionRepository.save(suscripcion);
+    }
 }
